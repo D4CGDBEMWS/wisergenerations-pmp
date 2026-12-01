@@ -34,10 +34,10 @@ export default function CAPMPage() {
               Book a Free Strategy Call
             </Link>
             <Link
-              href="/checkout"
+              href="/programs#capm"
               className="inline-block rounded-xl border border-white/30 px-8 py-4 text-base font-bold text-white transition hover:bg-white/10"
             >
-              Enroll Now — from $599
+              See CAPM® Options — from $599
             </Link>
           </div>
         <img
@@ -119,10 +119,10 @@ export default function CAPMPage() {
               ))}
             </ul>
             <Link
-              href="/checkout"
+              href="/programs#capm"
               className="block w-full text-center rounded-xl bg-gold px-6 py-4 text-base font-bold text-navy transition hover:bg-amber-400"
             >
-              Enroll Now
+              Compare CAPM® Options
             </Link>
             <p className="mt-4 text-center text-xs text-gray-400">
               Not sure yet?{' '}
@@ -191,10 +191,10 @@ export default function CAPMPage() {
               Book a Free Call
             </Link>
             <Link
-              href="/checkout"
+              href="/programs#capm"
               className="rounded-xl border border-white/30 px-8 py-4 text-base font-bold text-white transition hover:bg-white/10"
             >
-              Enroll Now
+              Compare CAPM® Options
             </Link>
           </div>
         </div>

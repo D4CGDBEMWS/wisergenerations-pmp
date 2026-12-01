@@ -20,7 +20,7 @@ describe('homepage audience filter', () => {
     }
   })
 
-  it('Career Transitioner includes the PMP program', () => {
+  it('"I already lead projects" includes the PMP program', () => {
     expect(AUDIENCE_MAP.professional).toContain('pmp')
   })
 
@@ -29,5 +29,9 @@ describe('homepage audience filter', () => {
       if (audience === 'all') continue
       expect(ids.length, `audience "${audience}" resolves to nothing`).toBeGreaterThan(0)
     }
+  })
+
+  it('someone new to project management is shown CAPM', () => {
+    expect(AUDIENCE_MAP.earlycareer).toContain('capm-adult')
   })
 })

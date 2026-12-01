@@ -74,7 +74,7 @@ export default function VeteransPage() {
             certification that civilian employers recognize &mdash; and respect.
           </p>
           <div className="flex flex-wrap gap-4">
-            <Link href="/checkout" className="bg-gold text-navy font-bold px-8 py-4 rounded-lg hover:bg-amber-600 transition-colors text-lg">Start Your Pathway</Link>
+            <Link href="/checkout?program=veterans-pathway" className="bg-gold text-navy font-bold px-8 py-4 rounded-lg hover:bg-amber-600 transition-colors text-lg">Start Your Pathway</Link>
             <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white/10 transition-colors text-lg">Talk to Crystal and Team</a>
           </div>
         </div>
@@ -150,7 +150,7 @@ export default function VeteransPage() {
         <div className="max-w-xl mx-auto px-4 text-center">
           <h2 className="text-2xl font-bold text-navy mb-4">Start Your Veterans Pathway</h2>
           <p className="text-gray-600 mb-6">Tell us your branch, your timeline, and your goal. We&apos;ll take it from there.</p>
-          <Link href="/checkout" className="bg-gold text-navy font-bold px-8 py-3 rounded-lg hover:bg-amber-600 transition-colors inline-block">Apply Now &rarr;</Link>
+          <Link href="/checkout?program=veterans-pathway" className="bg-gold text-navy font-bold px-8 py-3 rounded-lg hover:bg-amber-600 transition-colors inline-block">Apply Now &rarr;</Link>
         </div>
       </section>
     </div>

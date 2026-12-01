@@ -90,8 +90,8 @@ export default function ProgramRouter({ programs }: { programs: Program[] }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8 md:mb-10">
           <p className="text-gold-text text-sm font-bold uppercase tracking-widest mb-2">Find Your Program</p>
-          <h2 id={`${uid}-heading`} className="text-3xl md:text-4xl font-bold text-navy mb-4">Who Are You?</h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">Select your situation and we&apos;ll show you the right program.</p>
+          <h2 id={`${uid}-heading`} className="text-3xl md:text-4xl font-bold text-navy mb-4">Which Path Fits You?</h2>
+          <p className="text-gray-600 text-lg max-w-2xl mx-auto">Pick the one that sounds most like you. We&apos;ll show you where to start.</p>
         </div>
 
         <div
@@ -191,7 +191,7 @@ export default function ProgramRouter({ programs }: { programs: Program[] }) {
                     href={PROGRAM_HREF[p.id]}
                     className="inline-flex items-center min-h-[44px] bg-navy text-white font-semibold px-5 py-2 rounded-lg hover:bg-blue-900 transition-colors text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
                   >
-                    Learn More →
+                    See {p.name.replace(/®/g, '').split(' ')[0]} details →
                   </a>
                 </div>
               </article>
