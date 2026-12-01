@@ -41,17 +41,15 @@ function getUpcomingCohorts() {
   ]
 }
 
-// The three ways in, cheapest first. The mentor-led price is read from
-// PROGRAMS so it cannot drift from the program cards.
-const MENTOR_LED_FROM = Math.min(...PROGRAMS.filter((p) => p.price > 0).map((p) => p.price))
-
+// The three ways in, lightest commitment first. Deliberately no prices: the
+// homepage says what each way is, and the links lead to the detail.
 function waysToStart(resume: string | null) {
   return [
     {
       step: 'Free',
       title: 'Try It Out',
-      desc: 'Answer real practice questions and download the exam game plan. No credit card needed.',
-      price: '$0',
+      desc: 'Answer real practice questions and download the exam game plan.',
+      note: 'No credit card needed',
       links: [
         { href: '/free-practice', label: 'Try free questions' },
         { href: '/free-guide', label: 'Get the free guide' },
@@ -61,7 +59,7 @@ function waysToStart(resume: string | null) {
       step: 'Self-paced',
       title: 'Study on Your Schedule',
       desc: 'The Practice Studio: a 694-question bank, a full-length mock exam, flashcards and a glossary.',
-      price: '$49/month · cancel anytime',
+      note: 'Month to month, cancel anytime',
       links: [{ href: '/access', label: 'See the Practice Studio' }],
     },
     {
@@ -70,7 +68,7 @@ function waysToStart(resume: string | null) {
       desc: resume
         ? `Live PMP® and CAPM® cohorts with 1:1 mentoring. Classes resume in ${resume}.`
         : 'Live PMP® and CAPM® cohorts with 1:1 mentoring and a personalized study plan.',
-      price: `from $${MENTOR_LED_FROM.toLocaleString()}`,
+      note: 'PMP®, CAPM®, veterans and team options',
       links: [{ href: '/programs', label: 'Compare programs' }],
     },
   ]
@@ -382,7 +380,7 @@ export default function HomePage() {
                 <p className="text-xs font-bold uppercase tracking-widest text-gold mb-2">{card.step}</p>
                 <h3 className="text-xl font-bold mb-2">{card.title}</h3>
                 <p className="text-gray-300 text-sm leading-relaxed mb-4 flex-1">{card.desc}</p>
-                <p className="text-white font-semibold mb-4">{card.price}</p>
+                <p className="text-gray-400 text-sm mb-4">{card.note}</p>
                 <div className="flex flex-col gap-2">
                   {card.links.map((l) => (
                     <Link key={l.href} href={l.href} className="text-gold font-semibold hover:underline">

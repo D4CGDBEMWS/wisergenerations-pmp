@@ -4,6 +4,7 @@ import TrustSignals from '@/components/marketing/TrustSignals'
 import Faq from '@/components/marketing/Faq'
 import { PMP_TIERS, checkoutIdForTier } from '@/lib/constants'
 import { ClassesResumeNotice } from '@/components/marketing/ClassesResumeNotice'
+import { RevealOffers } from '@/components/marketing/RevealOffers'
 
 export const metadata: Metadata = {
   title: "PMP® Certification Prep — Wiser Generations Int'l",
@@ -127,54 +128,68 @@ export default function PMPPage() {
               that fits your goals.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
-            {(PMP_TIERS as unknown as Tier[]).map((tier) => (
-              <div
-                key={tier.id}
-                className={`relative rounded-2xl border-2 p-8 flex flex-col ${
-                  tier.highlight ? 'border-gold bg-navy text-white shadow-xl scale-[1.02]' : 'border-gold bg-white'
-                }`}
-              >
-                {tier.badge ? (
-                  <span
-                    className={`absolute top-4 right-4 text-xs font-bold px-3 py-1 rounded-full ${
-                      tier.highlight ? 'bg-gold text-navy' : 'bg-navy text-white'
-                    }`}
-                  >
-                    {tier.badge}
-                  </span>
-                ) : null}
-                <h3 className={`text-xl font-bold mb-1 ${tier.highlight ? 'text-white' : 'text-navy'}`}>{tier.name}</h3>
-                <p className={`text-3xl font-bold mb-1 ${tier.highlight ? 'text-gold' : 'text-navy'}`}>
-                  ${tier.price.toLocaleString()}
-                </p>
-                <p className={`text-sm mb-4 ${tier.highlight ? 'text-gray-300' : 'text-gray-500'}`}>
-                  one-time investment
-                </p>
-                <p className={`text-sm leading-relaxed mb-5 ${tier.highlight ? 'text-gray-200' : 'text-gray-600'}`}>
-                  {tier.description}
-                </p>
-                <ul className="space-y-2 mb-6 flex-1">
-                  {tier.features.map((f) => (
-                    <li
-                      key={f}
-                      className={`flex items-start gap-2 text-sm ${tier.highlight ? 'text-gray-200' : 'text-gray-600'}`}
+          <div className="text-center">
+            <RevealOffers label="See PMP® options & pricing">
+              <div className="text-left">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+                  {(PMP_TIERS as unknown as Tier[]).map((tier) => (
+                    <div
+                      key={tier.id}
+                      className={`relative rounded-2xl border-2 p-8 flex flex-col ${
+                        tier.highlight
+                          ? 'border-gold bg-navy text-white shadow-xl scale-[1.02]'
+                          : 'border-gold bg-white'
+                      }`}
                     >
-                      <span className="text-gold mt-0.5 flex-shrink-0">&#10003;</span>
-                      {f}
-                    </li>
+                      {tier.badge ? (
+                        <span
+                          className={`absolute top-4 right-4 text-xs font-bold px-3 py-1 rounded-full ${
+                            tier.highlight ? 'bg-gold text-navy' : 'bg-navy text-white'
+                          }`}
+                        >
+                          {tier.badge}
+                        </span>
+                      ) : null}
+                      <h3 className={`text-xl font-bold mb-1 ${tier.highlight ? 'text-white' : 'text-navy'}`}>
+                        {tier.name}
+                      </h3>
+                      <p className={`text-3xl font-bold mb-1 ${tier.highlight ? 'text-gold' : 'text-navy'}`}>
+                        ${tier.price.toLocaleString()}
+                      </p>
+                      <p className={`text-sm mb-4 ${tier.highlight ? 'text-gray-300' : 'text-gray-500'}`}>
+                        one-time investment
+                      </p>
+                      <p
+                        className={`text-sm leading-relaxed mb-5 ${tier.highlight ? 'text-gray-200' : 'text-gray-600'}`}
+                      >
+                        {tier.description}
+                      </p>
+                      <ul className="space-y-2 mb-6 flex-1">
+                        {tier.features.map((f) => (
+                          <li
+                            key={f}
+                            className={`flex items-start gap-2 text-sm ${tier.highlight ? 'text-gray-200' : 'text-gray-600'}`}
+                          >
+                            <span className="text-gold mt-0.5 flex-shrink-0">&#10003;</span>
+                            {f}
+                          </li>
+                        ))}
+                      </ul>
+                      <Link
+                        href={`/checkout?program=${checkoutIdForTier(tier.id) ?? ''}`}
+                        className={`block w-full font-bold py-3 rounded-xl text-center transition-colors ${
+                          tier.highlight
+                            ? 'bg-gold text-navy hover:bg-amber-400'
+                            : 'bg-navy text-white hover:bg-blue-900'
+                        }`}
+                      >
+                        Choose {tier.name.replace(/^PMP® /, '')}
+                      </Link>
+                    </div>
                   ))}
-                </ul>
-                <Link
-                  href={`/checkout?program=${checkoutIdForTier(tier.id) ?? ''}`}
-                  className={`block w-full font-bold py-3 rounded-xl text-center transition-colors ${
-                    tier.highlight ? 'bg-gold text-navy hover:bg-amber-400' : 'bg-navy text-white hover:bg-blue-900'
-                  }`}
-                >
-                  Choose {tier.name.replace(/^PMP® /, '')}
-                </Link>
+                </div>
               </div>
-            ))}
+            </RevealOffers>
           </div>
         </div>
       </section>
@@ -184,8 +199,8 @@ export default function PMPPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-navy mb-4">Why Wiser Generations Int&apos;l?</h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto mb-10">
-            We don&apos;t just teach you to pass an exam — we help you become the kind of project leader organizations trust
-            with their most important work.
+            We don&apos;t just teach you to pass an exam — we help you become the kind of project leader organizations
+            trust with their most important work.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
