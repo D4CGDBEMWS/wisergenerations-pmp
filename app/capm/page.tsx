@@ -37,7 +37,7 @@ export default function CAPMPage() {
               href="/programs#capm"
               className="inline-block rounded-xl border border-white/30 px-8 py-4 text-base font-bold text-white transition hover:bg-white/10"
             >
-              See CAPM® Options — from $599
+              See CAPM® Options
             </Link>
           </div>
         <img
@@ -102,9 +102,9 @@ export default function CAPMPage() {
             </ul>
           </div>
           <div className="bg-navy text-white rounded-2xl p-8">
-            <p className="text-gold text-sm font-bold uppercase tracking-widest mb-2">Investment</p>
-            <p className="text-4xl font-bold mb-1">from $599</p>
-            <p className="text-gray-300 text-sm mb-6">One-time investment. Payment plans available.</p>
+            <p className="text-gold text-sm font-bold uppercase tracking-widest mb-2">Your Options</p>
+            <p className="text-2xl font-bold mb-1">Essentials or Professional</p>
+            <p className="text-gray-300 text-sm mb-6">One-time tuition. Payment plans available.</p>
             <ul className="space-y-2 mb-8 text-sm text-gray-300">
               {[
                 'Live cohort instruction',
@@ -122,7 +122,7 @@ export default function CAPMPage() {
               href="/programs#capm"
               className="block w-full text-center rounded-xl bg-gold px-6 py-4 text-base font-bold text-navy transition hover:bg-amber-400"
             >
-              Compare CAPM® Options
+              Compare CAPM® Options &amp; Pricing
             </Link>
             <p className="mt-4 text-center text-xs text-gray-400">
               Not sure yet?{' '}

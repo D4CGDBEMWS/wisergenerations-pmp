@@ -61,7 +61,7 @@ export default function AccessLoginPage() {
           </form>
           <div className="mt-6 text-center text-sm text-gray-600">
             Do not have access yet?{' '}
-            <Link href="/access" className="text-yellow-600 font-semibold hover:underline">Start Study Access — $49/month</Link>
+            <Link href="/access" className="text-yellow-600 font-semibold hover:underline">See the Practice Studio</Link>
           </div>
         </div>
       </div>

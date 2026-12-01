@@ -98,7 +98,12 @@ export default function EnrollPage() {
                   ))}
                 </ul>
                 <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
-                  <p className="text-2xl font-bold text-navy">{p.price}</p>
+                  <details className="group">
+                    <summary className="cursor-pointer list-none text-sm font-semibold text-navy underline decoration-gold decoration-2 underline-offset-4 hover:no-underline [&::-webkit-details-marker]:hidden">
+                      <span className="group-open:hidden">See pricing</span>
+                      <span className="hidden group-open:inline text-2xl font-bold no-underline">{p.price}</span>
+                    </summary>
+                  </details>
                   <a
                     href="#book"
                     className="bg-navy text-white text-sm font-bold px-4 py-2 rounded-xl hover:bg-blue-900 transition-colors"

@@ -105,7 +105,7 @@ export default function VeteransPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div>
               <h2 className="text-2xl font-bold text-navy mb-2">Veterans PM Pathway &mdash; What&apos;s Included</h2>
-              <p className="text-gold-text font-medium mb-8">From $799 (Professional tier with veteran discount) &middot; Veteran discount applied at enrollment</p>
+              <p className="text-gold-text font-medium mb-8">Veteran discount applied at enrollment &middot; <a href="/programs#veterans" className="underline hover:no-underline">See pricing</a></p>
               <div className="space-y-5">
                 {ITEMS.map(item => (
                   <div key={item.title} className="flex gap-4">
