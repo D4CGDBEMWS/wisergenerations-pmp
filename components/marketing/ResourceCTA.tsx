@@ -14,7 +14,7 @@ type Variant = 'soft' | 'hard'
 const COPY: Record<Variant, { eyebrow: string; title: string; body: string; cta: string; href: string }> = {
   soft: {
     eyebrow: 'Want more PMP study tools?',
-    title: 'Start Wiser Generations Int’l Study Access — $49/month',
+    title: 'Start Wiser Generations Int’l Study Access',
     body:
       'Self-paced PMP® / CAPM® study library, practice question bank, monthly office hours, and private community. Cancel anytime.',
     cta: 'Start Study Access →',

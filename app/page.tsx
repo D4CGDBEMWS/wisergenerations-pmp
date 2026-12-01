@@ -41,6 +41,39 @@ function getUpcomingCohorts() {
   ]
 }
 
+// The three ways in, lightest commitment first. Deliberately no prices: the
+// homepage says what each way is, and the links lead to the detail.
+function waysToStart(resume: string | null) {
+  return [
+    {
+      step: 'Free',
+      title: 'Try It Out',
+      desc: 'Answer real practice questions and download the exam game plan.',
+      note: 'No credit card needed',
+      links: [
+        { href: '/free-practice', label: 'Try free questions' },
+        { href: '/free-guide', label: 'Get the free guide' },
+      ],
+    },
+    {
+      step: 'Self-paced',
+      title: 'Study on Your Schedule',
+      desc: 'The Practice Studio: a 694-question bank, a full-length mock exam, flashcards and a glossary.',
+      note: 'Month to month, cancel anytime',
+      links: [{ href: '/access', label: 'See the Practice Studio' }],
+    },
+    {
+      step: 'Mentor-led',
+      title: 'Prepare With Crystal',
+      desc: resume
+        ? `Live PMP® and CAPM® cohorts with 1:1 mentoring. Classes resume in ${resume}.`
+        : 'Live PMP® and CAPM® cohorts with 1:1 mentoring and a personalized study plan.',
+      note: 'PMP®, CAPM®, veterans and team options',
+      links: [{ href: '/programs', label: 'Compare programs' }],
+    },
+  ]
+}
+
 // Refresh the rolling cohort schedule (and any date-derived content) once a day.
 export const revalidate = 86400
 
@@ -93,23 +126,28 @@ export default function HomePage() {
                 </p>
                 <p className="text-gold text-xs font-bold mt-2">— Tai Cochran, MA Ed. HD, PMP · CEO, HER PM</p>
               </div>
-              {/* Audience-segmented CTAs */}
+              {/* Two plain next steps: see the options, or try it free.
+                  Each button says where it goes, so nobody clicks "I'm an
+                  Individual" and lands in a booking calendar. */}
               <div className="flex flex-wrap gap-4 mb-6">
-                <a href={CALENDLY} target="_blank" rel="noopener noreferrer"
+                <a href="#find-your-path"
                   className="bg-gold text-navy font-bold px-8 py-4 rounded-lg hover:bg-amber-400 transition-colors text-lg">
-                  I&apos;m an Individual →
+                  Find My Program →
                 </a>
-                <Link href="/corporate"
+                <Link href="/free-practice"
                   className="border-2 border-gold text-gold font-bold px-8 py-4 rounded-lg hover:bg-white/10 transition-colors text-lg">
-                  I&apos;m a Corporate Team →
+                  Try Free Questions
                 </Link>
               </div>
-              {/* Low-friction secondary option */}
               <p className="text-gray-400 text-sm">
-                Not ready to call?{' '}
-                <Link href="/free-practice" className="text-gold underline hover:no-underline font-semibold">
-                  Try free practice questions first →
+                Training a team?{' '}
+                <Link href="/corporate" className="text-gold underline hover:no-underline font-semibold">
+                  See corporate options →
                 </Link>
+                {' '}· Have questions?{' '}
+                <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="text-gold underline hover:no-underline font-semibold">
+                  Book a free call
+                </a>
               </p>
               <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6">
                 {['PMI-Aligned', 'PMP® & CAPM® Prep', 'Veterans Welcome', 'Corporate Packages', 'Virtual + Metro Atlanta'].map(t => (
@@ -138,7 +176,9 @@ export default function HomePage() {
       {/* PROTOTYPE Phase 1A — the router moves here, directly under the hero,
           so the question "who are you?" is asked before the page starts
           answering it. Same component, same content, new position. */}
-      <ProgramRouter programs={PROGRAMS} />
+      <div id="find-your-path" className="scroll-mt-20">
+        <ProgramRouter programs={PROGRAMS} />
+      </div>
 
       {/* Trust signals strip */}
       <TrustSignals />
@@ -191,10 +231,11 @@ export default function HomePage() {
             <p className="text-navy font-semibold text-lg">
               <span className="text-gold-text font-bold">Pass Guarantee</span> included — we coach you until you pass.
             </p>
-            {/* Sentence relocated here from the standalone band that used to
-                sit below this section, so the guarantee is made once. */}
             <p className="text-gray-600 leading-relaxed mt-2 max-w-xl mx-auto">
-              We coach you until you pass — no extra charge, no fine print.
+              No extra charge.{' '}
+              <Link href="/guarantee" className="text-navy font-semibold underline hover:no-underline">
+                See how the guarantee works →
+              </Link>
             </p>
             <div className="flex flex-wrap gap-4 justify-center mt-4">
               <a href={CALENDLY} target="_blank" rel="noopener noreferrer"
@@ -320,22 +361,33 @@ export default function HomePage() {
       </section>
       )}
 
-      {/* Why certify now */}
+      {/* Ways to start — free, self-paced, mentor-led. The offers read as
+          steps on one path rather than separate pitches, so a visitor can
+          pick the level of commitment that suits them today. */}
       <section className="py-16 bg-navy text-white">
-        <div className="max-w-5xl mx-auto px-4">
+        <div className="max-w-6xl mx-auto px-4">
           <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold mb-2">Why Students Choose Enterprise Academy</h2>
-            <p className="text-gray-400 text-sm">Mentor-led prep built around one goal: passing on your first attempt.</p>
+            <p className="text-gold text-sm font-bold uppercase tracking-widest mb-2">Start Where You Are</p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">Three Ways to Get Ready</h2>
+            <p className="text-gray-300 max-w-2xl mx-auto">
+              Try it free, study on your own schedule, or prepare with Crystal and a cohort.
+              Many students move through all three.
+            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2 max-w-3xl mx-auto">
-            {[
-              { icon: '📚', title: 'Mentor-Led', desc: "Live cohorts and 1:1 support from Crystal and team — you're never studying alone." },
-              { icon: '🎯', title: 'Realistic Practice', desc: 'A 694-question bank, full-length mock exam, and every current question format, so exam day feels familiar.' },
-            ].map(item => (
-              <div key={item.title} className="bg-white/10 hover:bg-white/15 transition-colors rounded-2xl p-8 border border-white/10">
-                <p className="text-4xl mb-4">{item.icon}</p>
-                <h3 className="font-bold text-gold mb-2">{item.title}</h3>
-                <p className="text-gray-300 text-sm leading-relaxed">{item.desc}</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {waysToStart(resume).map((card) => (
+              <div key={card.step} className="bg-white/10 rounded-2xl p-7 border border-white/10 flex flex-col">
+                <p className="text-xs font-bold uppercase tracking-widest text-gold mb-2">{card.step}</p>
+                <h3 className="text-xl font-bold mb-2">{card.title}</h3>
+                <p className="text-gray-300 text-sm leading-relaxed mb-4 flex-1">{card.desc}</p>
+                <p className="text-gray-400 text-sm mb-4">{card.note}</p>
+                <div className="flex flex-col gap-2">
+                  {card.links.map((l) => (
+                    <Link key={l.href} href={l.href} className="text-gold font-semibold hover:underline">
+                      {l.label} →
+                    </Link>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
@@ -388,27 +440,29 @@ export default function HomePage() {
       {/* Final CTA */}
       <section className="py-16 bg-gold">
         <div className="max-w-3xl mx-auto px-4 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-navy mb-4">Ready to Pass on Your First Try?</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-navy mb-4">Not Sure Where to Start?</h2>
           <p className="text-navy mb-4 text-lg">
-            Book a free call with Crystal today. She&apos;ll map your fastest path to PMP® or CAPM®
-            certification — and the prep that gets you there with confidence.
+            Book a free 30-minute call with Crystal. Tell her where you are, and she&apos;ll suggest the
+            right credential and the right level of support — no pressure to buy.
           </p>
           <div className="bg-brand-blue/10 rounded-xl p-4 mb-6 max-w-lg mx-auto">
-            <p className="text-navy text-sm font-bold">🌐 {COHORTS[0].label} cohort — enrolling now</p>
+            <p className="text-navy text-sm font-bold">
+              {resume ? <>🌐 Live classes resume in {resume} — plan your path now</> : <>🌐 {COHORTS[0].label} cohort — enrolling now</>}
+            </p>
           </div>
           <div className="flex flex-wrap gap-4 justify-center mb-6">
             <a href={CALENDLY} target="_blank" rel="noopener noreferrer"
               className="bg-brand-blue text-white font-bold px-8 py-4 rounded-lg hover:bg-blue-900 transition-colors text-lg">
-              Book Your Free Call Today
+              Book a Free Call
             </a>
             <Link href="/programs"
               className="border-2 border-brand-blue text-navy font-bold px-8 py-4 rounded-lg hover:bg-brand-blue hover:text-white transition-colors text-lg">
-              View All Programs
+              Compare Programs
             </Link>
           </div>
           <p className="text-navy text-sm">
-            Not ready to call?{' '}
-            <Link href="/free-guide" className="font-bold underline hover:no-underline">Download the free guide first →</Link>
+            Rather read first?{' '}
+            <Link href="/free-guide" className="font-bold underline hover:no-underline">Download the free guide →</Link>
           </p>
         </div>
       </section>

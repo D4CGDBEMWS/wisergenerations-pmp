@@ -43,7 +43,7 @@ export default function FreePractice() {
             href="/access"
             className="bg-gold text-navy font-bold px-5 py-2 rounded-lg text-sm whitespace-nowrap transition-colors hover:bg-yellow-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            See Practice Studio — $49/mo
+            See the Practice Studio
           </Link>
         </div>
       </aside>

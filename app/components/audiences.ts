@@ -4,12 +4,15 @@
 // mapping can both import it without pulling a client component into a server
 // context.
 
+// Labels are written in the visitor's own voice ("I already lead projects")
+// rather than as categories ("Career Transitioner"), so a visitor recognises
+// themselves without having to know which bucket they belong in.
 export const AUDIENCES = [
-  { id: 'all', label: 'All Programs' },
-  { id: 'professional', label: 'Career Transitioner' },
-  { id: 'veteran', label: 'Veteran' },
-  { id: 'corporate', label: 'Corporate Team' },
-  { id: 'earlycareer', label: 'Early Career' },
+  { id: 'all', label: 'Show me everything' },
+  { id: 'professional', label: 'I already lead projects' },
+  { id: 'earlycareer', label: "I'm new to project management" },
+  { id: 'veteran', label: "I'm a veteran" },
+  { id: 'corporate', label: "I'm training a team" },
 ]
 
 // Exported so a test can assert every id here exists in PROGRAMS. It listed
@@ -17,7 +20,8 @@ export const AUDIENCES = [
 // "Career Transitioner" silently filtered the PMP program out of the results.
 export const AUDIENCE_MAP: Record<string, string[]> = {
   all: [],
-  professional: ['pmp', 'capm-adult'],
+  // Experienced people go straight to PMP; newcomers start with CAPM.
+  professional: ['pmp'],
   veteran: ['veterans'],
   corporate: ['corporate'],
   earlycareer: ['capm-adult'],

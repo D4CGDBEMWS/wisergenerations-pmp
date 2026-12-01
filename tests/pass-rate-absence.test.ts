@@ -97,7 +97,8 @@ describe('the four statistic-dependent elements are gone, not reworded', () => {
     expect(page).not.toMatch(/exam pass rate for Wiser Generations/i)
     // The neighbouring question about not passing is a guarantee question,
     // not a statistic, and is deliberately left in place.
-    expect(page).toContain("What happens if I don't pass on the first try?".replace("'", "\\'"))
+    // Matched on the wording, not on how the string literal is quoted.
+    expect(page).toMatch(/What happens if I don(\\'|')t pass on the first try\?/)
   })
 
   it('the FAQ no longer carries the pass-rate question', () => {

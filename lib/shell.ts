@@ -129,7 +129,7 @@ const DEFAULT_SHELL: Shell = {
       title: 'Resources',
       links: [
         { label: 'Free PMP Guide', href: '/free-guide' },
-        { label: 'Practice Studio — $49/mo', href: '/access' },
+        { label: 'Practice Studio', href: '/access' },
         { label: 'Exam Simulator', href: '/exam-simulator' },
         { label: 'Try Free Practice Questions →', href: '/free-practice' },
         { label: 'PMBOK Flashcards', href: '/flashcards' },
