@@ -1,0 +1,16 @@
+{
+  "_comment": "The question a reader answers to unlock the Life Project-Ready Assessment when they got the book somewhere other than this website (a store, Amazon, an event, a gift). Safe for a non-technical owner to edit. See 'Book access check' in WISER_GENERATIONS_AI_AGENT_GUIDE.md.",
+
+  "_howItWorks": "Each question is shown to readers one at a time, picked at random. A question with an empty answers list is skipped. If no question has answers, readers are sent to the 'ask a person' form instead, so nobody is ever shown a question nobody can pass.",
+
+  "_answersComment": "Capital letters, punctuation and extra spaces are ignored, so 'Chapter One!' and 'chapter one' both match an answer written as 'chapter one'. List every spelling you will accept, for example both 'twelve' and '12'.",
+
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "What is the first word of Chapter 3?",
+      "hint": "Turn to the first page of Chapter 3 and type the very first word.",
+      "answers": []
+    }
+  ]
+}

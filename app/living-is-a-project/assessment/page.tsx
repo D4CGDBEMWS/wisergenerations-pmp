@@ -51,26 +51,27 @@ export default async function AssessmentPage({
           Your assessment isn&rsquo;t unlocked yet
         </h1>
         <p className="mt-4 leading-relaxed text-gray-600">
-          The Life Project-Ready™ Assessment comes with a preorder of{' '}
-          <em>Living Is a Project&hellip;Are You Ready?</em> We can&rsquo;t find a preorder on this account yet.
+          The Life Project-Ready™ Assessment comes with every copy of{' '}
+          <em>Living Is a Project&hellip;Are You Ready?</em> We haven&rsquo;t found your copy on this account yet.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link
             href="/living-is-a-project/book"
             className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-navy px-6 font-bold text-white transition-colors hover:bg-brand-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
-            Preorder the book
+            Get the book
           </Link>
           <Link
-            href="/living-is-a-project/verify-preorder"
+            href="/living-is-a-project/activate"
             className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-gray-300 px-6 font-semibold text-navy transition-colors hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
-            I preordered elsewhere
+            I got my copy somewhere else
           </Link>
         </div>
         <p className="mt-8 text-sm text-gray-500">
-          If you preordered in the last few minutes, give it a moment and refresh — payment
-          confirmation can take a short time to arrive.
+          Bought from our website in the last few minutes? Give it a moment and refresh — payment
+          confirmation can take a short time to arrive. Got your copy from a store, online or at an
+          event? Answer one question from the book to unlock it instantly.
         </p>
       </main>
     )

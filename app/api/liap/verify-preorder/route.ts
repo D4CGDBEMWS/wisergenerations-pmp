@@ -5,6 +5,7 @@ import { isEnabled } from '@/lib/flags'
 import { getDb } from '@/lib/db/client'
 import { recordAuditEvent } from '@/lib/audit'
 import { tagLiapContact } from '@/lib/liap/crm'
+import { notifyOwner } from '@/lib/liap/preorder-review'
 
 // ---------------------------------------------------------------------------
 // External retailer preorder claims. §25.
@@ -58,10 +59,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 })
   }
   if (!RETAILERS.has(retailer)) {
-    return NextResponse.json({ error: 'Please choose where you preordered.' }, { status: 400 })
+    return NextResponse.json({ error: 'Please choose where you got your copy.' }, { status: 400 })
   }
   if (orderRef.length < 4) {
-    return NextResponse.json({ error: 'Please enter your order or confirmation number.' }, { status: 400 })
+    return NextResponse.json({ error: 'Please enter an order number, receipt number or event name.' }, { status: 400 })
   }
 
   try {
@@ -82,6 +83,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         metadata: { source_type: 'retailer', reason: retailer },
       })
       await tagLiapContact(email, ['liap_interest'])
+      // Owner ruling, 11 December 2026: the owner is emailed every request,
+      // with signed Approve / Reject links. Never fatal — sendEmail does not
+      // throw, and the request is already saved.
+      await notifyOwner({ id: rows[0].id, email, name: name || null, retailer, order_ref: orderRef })
     }
   } catch (err) {
     console.error('[liap/verify-preorder] save failed:', err)

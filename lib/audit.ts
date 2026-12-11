@@ -56,6 +56,8 @@ export type AuditEventType =
   | 'liap.preorder_verification_submitted'
   | 'liap.preorder_verification_reviewed'
   | 'liap.narratives_purged'
+  | 'liap.book_check_passed'
+  | 'liap.book_check_failed'
 
 function sanitize(metadata: Record<string, unknown>): Record<string, unknown> {
   const clean: Record<string, unknown> = {}

@@ -119,7 +119,7 @@ describe('the seam itself', () => {
   })
 })
 
-describe('Unit 1 builds Lane A and nothing else', () => {
+describe('the book chooser lanes', () => {
   const chooser = source('components/liap/BookChooser.tsx')
 
   it('offers all three lanes, so no reader thinks the offer excludes them', () => {
@@ -137,11 +137,15 @@ describe('Unit 1 builds Lane A and nothing else', () => {
     expect(chooser).toContain('/living-is-a-project/access')
   })
 
-  it('leaves Lanes B and C visibly unopened rather than linked to nothing', () => {
-    expect(chooser).toContain('Opening soon')
-    // No link to a retailer form or a code form: neither is built.
-    expect(chooser).not.toContain('verify-preorder')
-    expect(chooser).not.toContain('/api/liap/activate')
+  // Owner ruling, 11 December 2026: Lanes B and C open through the book check.
+  it('sends Lanes B and C to the instant book check', () => {
+    const activateLinks = chooser.match(/href="\/living-is-a-project\/activate"/g) ?? []
+    expect(activateLinks.length).toBe(2)
+    expect(chooser).not.toContain('Opening soon')
+  })
+
+  it('no longer promises event-card codes, which were never built', () => {
+    expect(chooser).not.toMatch(/code on the card/i)
   })
 
   it('always offers a way to reach a person', () => {

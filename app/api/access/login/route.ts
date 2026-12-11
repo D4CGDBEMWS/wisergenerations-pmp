@@ -10,13 +10,8 @@ import {
   productForDestination,
   type LoginProduct,
 } from '@/lib/auth/login-token'
-import {
-  programLogin,
-  readProgram,
-  firstNameOf,
-  loginEmailHtml,
-  loginEmailText,
-} from '@/lib/auth/program-login'
+import { programLogin, readProgram, firstNameOf } from '@/lib/auth/program-login'
+import { sendEmail, magicLinkMessage, siteUrl } from '@/lib/auth/magic-link-email'
 import { identifyCheckoutSession, identifySubscription, productGrants } from '@/lib/programs'
 import {
   createSession,
@@ -74,103 +69,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 // The audit row is the operator's channel; the HTTP response is not.
 // ---------------------------------------------------------------------------
 
-const MAGIC_LINK_FROM =
-  process.env.MAGIC_LINK_FROM_EMAIL ||
-  process.env.RESEND_FROM_EMAIL ||
-  'info@wisergenerations.com'
-// Subject, greeting, body and call to action all come from the program the
-// sign-in started in — see lib/auth/program-login. A LIAP reader receives LIAP
-// language; a Study Access customer receives exactly what they received before
-// programs became a concept.
-interface MagicLinkMessage {
-  subject: string
-  html: string
-  text: string
-}
-
-function magicLinkMessage(
-  product: LoginProduct,
-  loginUrl: string,
-  firstName: string | null
-): MagicLinkMessage {
-  return {
-    subject: programLogin(product).emailSubject,
-    html: loginEmailHtml(product, loginUrl, firstName),
-    text: loginEmailText(product, loginUrl, firstName),
-  }
-}
-
-async function sendViaResend(apiKey: string, toEmail: string, message: MagicLinkMessage): Promise<number> {
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: `Wiser Generations <${MAGIC_LINK_FROM}>`,
-      to: [toEmail],
-      subject: message.subject,
-      html: message.html,
-      text: message.text,
-    }),
-  })
-  return res.status
-}
-
-async function sendViaMandrill(apiKey: string, toEmail: string, message: MagicLinkMessage): Promise<number> {
-  const res = await fetch('https://mandrillapp.com/api/1.0/messages/send', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      key: apiKey,
-      message: {
-        from_email: MAGIC_LINK_FROM,
-        from_name: 'Wiser Generations',
-        to: [{ email: toEmail, type: 'to' }],
-        subject: message.subject,
-        html: message.html,
-        text: message.text,
-      },
-    }),
-  })
-  return res.status
-}
-
-async function sendMagicLinkEmail(toEmail: string, message: MagicLinkMessage): Promise<void> {
-  const resendKey = process.env.RESEND_API_KEY
-  const mandrillKey = process.env.MANDRILL_API_KEY
-  const provider = resendKey ? 'resend' : mandrillKey ? 'mandrill' : null
-
-  if (!provider) {
-    console.warn('[access/login] no email provider configured; magic link not sent')
-    await recordAuditEvent({
-      eventType: 'login.email_failed',
-      metadata: { result: 'no_provider_configured' },
-    })
-    return
-  }
-
-  try {
-    const status =
-      provider === 'resend'
-        ? await sendViaResend(resendKey!, toEmail, message)
-        : await sendViaMandrill(mandrillKey!, toEmail, message)
-
-    // Only the provider name and HTTP status are recorded. Response bodies can
-    // echo the address or the key back, and neither belongs in an audit row.
-    if (status < 200 || status >= 300) {
-      console.error(`[access/login] ${provider} rejected the send: HTTP ${status}`)
-      await recordAuditEvent({
-        eventType: 'login.email_failed',
-        metadata: { result: `${provider}_http_${status}` },
-      })
-    }
-  } catch (err) {
-    console.error(`[access/login] ${provider} send threw:`, err)
-    await recordAuditEvent({
-      eventType: 'login.email_failed',
-      metadata: { result: `${provider}_unreachable` },
-    })
-  }
-}
+// The sending code itself lives in lib/auth/magic-link-email.ts, shared with
+// the LIAP book check and the preorder review.
 
 /**
  * Backfills an entitlement from Stripe for a customer who does not have one.
@@ -276,12 +176,11 @@ export async function POST(req: NextRequest) {
 
     if (entitled) {
       const { token } = await issueLoginToken({ email, product: program, redirectTo: body.from })
-      const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.wisergenerations.com'
       // The email is NOT in the URL: the token alone identifies the request,
       // so there is no address to tamper with and no destination to smuggle.
-      await sendMagicLinkEmail(
+      await sendEmail(
         email,
-        magicLinkMessage(program, `${siteUrl}/api/access/login?token=${token}`, firstNameOf(existing?.name))
+        magicLinkMessage(program, `${siteUrl()}/api/access/login?token=${token}`, firstNameOf(existing?.name))
       )
     }
 
