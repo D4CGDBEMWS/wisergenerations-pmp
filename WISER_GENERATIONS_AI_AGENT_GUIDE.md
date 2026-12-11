@@ -21,6 +21,7 @@ itself in about two minutes. You never install anything.
 7. [Changing the greeting and buttons](#changing-the-greeting-and-buttons)
 8. [Changing links (booking, enrollment)](#changing-links)
 9. [Running the giveaway](#running-the-giveaway)
+9a. [Book access: the question readers answer](#book-access-the-question-readers-answer)
 10. [Where your leads go](#where-your-leads-go)
 11. [Checking that the assistant is behaving](#checking-that-the-assistant-is-behaving)
 12. [What it costs](#what-it-costs)
@@ -41,8 +42,9 @@ itself in about two minutes. You never install anything.
 | Change the chat greeting or buttons | `content/config/chat.json` |
 | Change the booking or enrollment link | `content/config/links.json` |
 | Start or stop a giveaway | `content/config/giveaway.json` |
+| Set the book question readers answer to unlock the assessment | `content/config/book-check.json` |
 
-Everything else in this guide is detail on those six.
+Everything else in this guide is detail on those seven.
 
 ---
 
@@ -306,6 +308,60 @@ everywhere.
 ```json
 "scheduling": "https://calendly.com/space4grace/30min-pod",
 ```
+
+---
+
+## Book access: the question readers answer
+
+**File:** `content/config/book-check.json`
+
+Every copy of *Living Is a Project…Are You Ready?* includes the Life
+Project-Ready™ Assessment. Readers who bought on this website just sign in.
+Everyone else (a bookstore, Amazon, an event, a gift) scans the QR code in the
+book, picks where they got it, and **answers one question from the book**. A
+right answer unlocks the assessment at once and emails them a sign-in link.
+There is no access code and nothing for you to approve.
+
+> **Before launch you must add an answer.** The file ships with a question and
+> an empty answer list. While no question has an answer, readers are sent to
+> the "ask a person" form instead, so nobody gets stuck. Add the answer and
+> instant access switches on by itself.
+
+Each question looks like this:
+
+```json
+{
+  "id": "q1",
+  "prompt": "What is the first word of Chapter 3?",
+  "hint": "Turn to the first page of Chapter 3 and type the very first word.",
+  "answers": ["Begin"]
+}
+```
+
+- **`prompt`** is the question readers see. Pick something only someone holding
+  the book can answer: a word on a specific page, a name from a chapter, the
+  number of steps in a framework. Avoid anything printed on the cover, the
+  back cover or Amazon's "Look Inside" preview.
+- **`hint`** is optional, shown under the question.
+- **`answers`** lists every spelling you will accept, in quotes, separated by
+  commas: `["six", "6"]`. Capital letters, punctuation and extra spaces are
+  ignored automatically.
+- **`id`** just has to be different for each question.
+- **Several questions?** Copy the whole `{ … }` block, put a comma between
+  blocks, and give it a new id. Readers get one at random.
+
+**If an answer gets shared online,** change the question (or add a new one and
+empty the old one's answers). People who already unlocked keep their access.
+
+### When a reader asks a person instead
+
+A reader who can't answer (no book to hand, an ebook, a typo they can't spot)
+can use the "ask a person" form. You receive an email titled **"Assessment
+access request"** with the details and two buttons, **Approve** and
+**Reject**. Each opens a page where you confirm. Approving unlocks the
+assessment and emails the reader a sign-in link; rejecting does nothing and
+emails nobody. The emails go to the support address in
+`content/config/links.json` (`supportEmail`).
 
 ---
 

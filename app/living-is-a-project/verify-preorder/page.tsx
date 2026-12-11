@@ -1,8 +1,9 @@
+import Link from 'next/link'
 import { VerifyPreorderForm } from '@/components/liap/VerifyPreorderForm'
 
 export const metadata = {
-  title: 'Verify your preorder | Wiser Generations',
-  description: 'Preordered Living Is a Project…Are You Ready? from another retailer? Verify it here to unlock your assessment.',
+  title: 'Ask us to unlock your assessment | Wiser Generations',
+  description: 'Got Living Is a Project…Are You Ready? somewhere else? Ask us to unlock your assessment.',
 }
 
 // ---------------------------------------------------------------------------
@@ -17,12 +18,13 @@ export default function VerifyPreorderPage() {
   return (
     <main className="mx-auto max-w-2xl px-5 py-14 sm:px-8 sm:py-20">
       <h1 className="text-3xl font-bold leading-tight text-navy sm:text-4xl">
-        Preordered somewhere else?
+        Ask a person to unlock it
       </h1>
       <p className="mt-4 leading-relaxed text-gray-700">
-        The Life Project-Ready™ Assessment comes with every preorder of{' '}
-        <em>Living Is a Project&hellip;Are You Ready?</em> — including ones placed through another retailer.
-        Send us the details and we&rsquo;ll unlock it.
+        The Life Project-Ready™ Assessment comes with every copy of{' '}
+        <em>Living Is a Project&hellip;Are You Ready?</em>, wherever you got it. Have the book with
+        you? <Link href="/living-is-a-project/activate" className="font-semibold text-navy underline">Answer one question from it</Link>{' '}
+        and you&rsquo;re in right away. Otherwise, send us the details below.
       </p>
       <p className="mt-3 text-sm leading-relaxed text-gray-500">
         A person checks each one, so this is not instant. We&rsquo;ll email you when it&rsquo;s

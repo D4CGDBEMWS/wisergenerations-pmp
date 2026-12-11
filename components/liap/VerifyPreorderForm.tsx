@@ -125,7 +125,7 @@ export function VerifyPreorderForm() {
 
       <div>
         <label htmlFor="vp-retailer" className="block font-semibold text-navy">
-          Where did you preorder? <span className="font-normal text-gray-500">(required)</span>
+          Where did you get your copy? <span className="font-normal text-gray-500">(required)</span>
         </label>
         <select
           id="vp-retailer"
@@ -145,7 +145,7 @@ export function VerifyPreorderForm() {
 
       <div>
         <label htmlFor="vp-order" className="block font-semibold text-navy">
-          Order or confirmation number <span className="font-normal text-gray-500">(required)</span>
+          Order number, receipt number or event name <span className="font-normal text-gray-500">(required)</span>
         </label>
         <input
           id="vp-order"

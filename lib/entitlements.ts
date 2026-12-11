@@ -24,6 +24,8 @@ export type EntitlementSource =
   | 'admin_grant'
   | 'promotion'
   | 'migration'
+  /** LIAP: a reader answered the book access check (lib/liap/book-check.ts). */
+  | 'book_check'
 
 export interface Entitlement {
   id: string

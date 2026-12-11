@@ -19,16 +19,17 @@ import Link from 'next/link'
 //
 // ── LANE ORDER IS NOT ARBITRARY ────────────────────────────────────────────
 //
-// Wiser Generations is first and styled as the lead because it is the only
-// lane that is instant. Putting the slowest lane first would train readers to
-// expect a wait.
+// Wiser Generations is first and styled as the lead: those buyers are already
+// on file and only need to sign in.
 //
-// ── LANES B AND C ARE NOT BUILT ────────────────────────────────────────────
+// ── LANES B AND C: THE BOOK CHECK ──────────────────────────────────────────
 //
-// Unit 1 ships Lane A. The other two are rendered as what they honestly are:
-// visible, explained, and not yet open — rather than hidden, which would make
-// a reader who bought from a retailer think the offer is not for them. Neither
-// links anywhere that would dead-end.
+// Owner ruling, 11 December 2026: a reader who got the book anywhere else
+// unlocks the assessment instantly by answering one question from the book
+// (/living-is-a-project/activate, lib/liap/book-check.ts). Both lanes go
+// there. The event-card codes this page used to promise were never built and
+// are no longer planned; an event buyer holds the same book and answers the
+// same question. The lane labels above stay verbatim.
 // ---------------------------------------------------------------------------
 
 interface Props {
@@ -71,22 +72,32 @@ export function BookChooser({ signedIn }: Props) {
           <span aria-hidden="true" className="font-bold text-gold">&rarr;</span>
         </Link>
 
-        {/* Lanes B and C: visible and honest about not being open yet. */}
-        <div className="rounded-xl border border-gray-200 px-5 py-4">
-          <p className="font-semibold text-gray-500">I purchased from another retailer</p>
-          <p className="mt-1 text-sm leading-relaxed text-gray-500">
-            Opening soon. A person reviews each one, so it is not instant.
-          </p>
-        </div>
+        {/* Lanes B and C: answer one question from the book, unlocked at once. */}
+        <Link
+          href="/living-is-a-project/activate"
+          className="flex items-center justify-between gap-3 rounded-xl border border-gray-300 px-5 py-4 text-navy transition-colors hover:bg-gray-50"
+        >
+          <span>
+            <span className="block font-semibold">I purchased from another retailer</span>
+            <span className="mt-1 block text-sm leading-relaxed text-gray-600">
+              Answer one quick question from the book. Instant access.
+            </span>
+          </span>
+          <span aria-hidden="true" className="font-bold text-gold">&rarr;</span>
+        </Link>
 
-        <div className="rounded-xl border border-gray-200 px-5 py-4">
-          <p className="font-semibold text-gray-500">
-            I received/purchased my copy at an event
-          </p>
-          <p className="mt-1 text-sm leading-relaxed text-gray-500">
-            Opening soon. You&rsquo;ll enter the code on the card that came with your book.
-          </p>
-        </div>
+        <Link
+          href="/living-is-a-project/activate"
+          className="flex items-center justify-between gap-3 rounded-xl border border-gray-300 px-5 py-4 text-navy transition-colors hover:bg-gray-50"
+        >
+          <span>
+            <span className="block font-semibold">I received/purchased my copy at an event</span>
+            <span className="mt-1 block text-sm leading-relaxed text-gray-600">
+              Answer one quick question from the book. Instant access.
+            </span>
+          </span>
+          <span aria-hidden="true" className="font-bold text-gold">&rarr;</span>
+        </Link>
       </div>
 
       <p className="mt-8 text-sm leading-relaxed text-gray-500">
