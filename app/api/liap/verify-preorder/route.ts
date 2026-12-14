@@ -5,6 +5,7 @@ import { isEnabled } from '@/lib/flags'
 import { getDb } from '@/lib/db/client'
 import { recordAuditEvent } from '@/lib/audit'
 import { tagLiapContact } from '@/lib/liap/crm'
+import { notifyOwnerOfClaim } from '@/lib/liap/book-claims'
 
 // ---------------------------------------------------------------------------
 // External retailer preorder claims. §25.
@@ -82,6 +83,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         metadata: { source_type: 'retailer', reason: retailer },
       })
       await tagLiapContact(email, ['liap_interest'])
+      // Tell the owner there is something to approve. Never blocks the reader.
+      await notifyOwnerOfClaim({ name: name || null, email, retailer }).catch(() => false)
     }
   } catch (err) {
     console.error('[liap/verify-preorder] save failed:', err)
