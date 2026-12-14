@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------------------
 // Be Ready to Make the Turn Workshop. Owner rulings 2026-10-29 / 2026-11-04:
-// live on Zoom, January 11–15, 2027, the same 90-minute workshop twice a day
+// live on Zoom, January 11–15, 2027 (moved 2026-12-14 to January 22–24, 2027),
+// the same 90-minute workshop twice a day
 // (12:00–1:30 pm and 7:00–8:30 pm Eastern); each person picks one session;
 // $49, non-refundable; a replay goes to everyone registered for a session.
 // No seat limit beyond the Zoom meeting's own capacity.
@@ -38,11 +39,9 @@ function day(date: string): WorkshopSession[] {
 }
 
 export const WORKSHOP_SESSIONS: readonly WorkshopSession[] = [
-  ...day('2027-01-11'),
-  ...day('2027-01-12'),
-  ...day('2027-01-13'),
-  ...day('2027-01-14'),
-  ...day('2027-01-15'),
+  ...day('2027-01-22'),
+  ...day('2027-01-23'),
+  ...day('2027-01-24'),
 ]
 
 /** Registration for a session closes this long before it starts. */
@@ -69,7 +68,7 @@ export function sessionTimeLabel(s: WorkshopSession): string {
   return `${f(s.startsAt)}–${f(s.endsAt)} Eastern`
 }
 
-/** "Monday, January 11, 2027 · 12:00 PM–1:30 PM Eastern" */
+/** "Friday, January 22, 2027 · 12:00 PM–1:30 PM Eastern" */
 export function sessionLabel(s: WorkshopSession): string {
   return `${sessionDayLabel(s)} · ${sessionTimeLabel(s)}`
 }

@@ -377,7 +377,7 @@ export default async function ResultsPage({
 {isEnabled('LIAP_WORKSHOP') ? (
                 <>
                   <p className="mt-3 text-xs font-bold uppercase tracking-widest text-[#8A5A0C]">
-                    January 11–15, 2027 · Live on Zoom · $49
+                    January 22–24, 2027 · Live on Zoom · $49
                   </p>
                   <h3 className="mt-1 font-bold text-navy">Be Ready to Make the Turn Workshop</h3>
                   <p className="mt-2 text-sm leading-relaxed text-gray-600">
