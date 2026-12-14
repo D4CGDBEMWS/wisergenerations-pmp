@@ -314,7 +314,7 @@ export default function AuthorPage() {
               <p className={`${cormorant.className} text-2xl italic ${GOLD_ACCENT}`}>{WORKSHOP_PRICE}</p>
               <p className={`text-[15px] ${BODY}`}>Know your position. Make your next move. A live 90-minute experience.</p>
               <p className={`text-sm ${BODY}`}>
-                First workshops: January 11–15, 2027, live on Zoom. Choose one session: 12:00–1:30 pm or 7:00–8:30 pm Eastern.
+                First workshops: January 22–24, 2027, live on Zoom. Choose one session: 12:00–1:30 pm or 7:00–8:30 pm Eastern.
               </p>
               {isEnabled('LIAP_WORKSHOP') ? (
                 <Link href="/living-is-a-project/workshop" className="mt-auto inline-flex min-h-[48px] items-center justify-center rounded-full bg-navy px-4 text-center text-xs font-semibold uppercase tracking-[0.16em] text-white">Register for a session</Link>

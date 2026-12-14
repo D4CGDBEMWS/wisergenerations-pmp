@@ -29,13 +29,13 @@ const ZOOM = { url: 'https://us06web.zoom.us/j/1?pwd=x', meetingId: '111 222 333
 const read = (p: string) => readFileSync(join(process.cwd(), p), 'utf8')
 
 describe('Be Ready to Make the Turn Workshop — schedule', () => {
-  it('runs January 11–15, 2027, twice a day, 90 minutes, $49', () => {
+  it('runs January 22–24, 2027, twice a day, 90 minutes, $49', () => {
     expect(WORKSHOP.priceCents).toBe(4900)
     expect(WORKSHOP.priceLabel).toBe('$49')
-    expect(WORKSHOP_SESSIONS).toHaveLength(10)
-    expect(sessionLabel(findSession('2027-01-11-noon')!)).toBe('Monday, January 11, 2027 · 12:00 PM–1:30 PM Eastern')
-    expect(sessionLabel(findSession('2027-01-15-evening')!)).toBe('Friday, January 15, 2027 · 7:00 PM–8:30 PM Eastern')
-    expect(new Set(WORKSHOP_SESSIONS.map((s) => s.key)).size).toBe(10)
+    expect(WORKSHOP_SESSIONS).toHaveLength(6)
+    expect(sessionLabel(findSession('2027-01-22-noon')!)).toBe('Friday, January 22, 2027 · 12:00 PM–1:30 PM Eastern')
+    expect(sessionLabel(findSession('2027-01-24-evening')!)).toBe('Sunday, January 24, 2027 · 7:00 PM–8:30 PM Eastern')
+    expect(new Set(WORKSHOP_SESSIONS.map((s) => s.key)).size).toBe(6)
   })
 
   it('states the non-refundable and replay terms', () => {
@@ -44,9 +44,9 @@ describe('Be Ready to Make the Turn Workshop — schedule', () => {
   })
 
   it('closes registration an hour before a session starts', () => {
-    const s = findSession('2027-01-11-noon')!
-    expect(sessionOpen(s, new Date('2027-01-11T10:59:00-05:00'))).toBe(true)
-    expect(sessionOpen(s, new Date('2027-01-11T11:00:00-05:00'))).toBe(false)
+    const s = findSession('2027-01-22-noon')!
+    expect(sessionOpen(s, new Date('2027-01-22T10:59:00-05:00'))).toBe(true)
+    expect(sessionOpen(s, new Date('2027-01-22T11:00:00-05:00'))).toBe(false)
   })
 
   it('recognises only its own checkout marker', () => {
@@ -75,7 +75,7 @@ describe('Workshop checkout', () => {
 
   it('does not exist while the workshop switch is off', async () => {
     delete process.env.FEATURE_LIAP_WORKSHOP
-    expect((await POST(req({ session: '2027-01-11-noon' }))).status).toBe(404)
+    expect((await POST(req({ session: '2027-01-22-noon' }))).status).toBe(404)
     expect(create).not.toHaveBeenCalled()
   })
 
@@ -86,25 +86,25 @@ describe('Workshop checkout', () => {
   })
 
   it('refuses a closed session', async () => {
-    vi.setSystemTime(new Date('2027-01-11T17:30:00Z')) // 12:30 pm Eastern
-    expect((await POST(req({ session: '2027-01-11-noon' }))).status).toBe(409)
+    vi.setSystemTime(new Date('2027-01-22T17:30:00Z')) // 12:30 pm Eastern
+    expect((await POST(req({ session: '2027-01-22-noon' }))).status).toBe(409)
     expect(create).not.toHaveBeenCalled()
   })
 
   it('prices on the server and marks the session for the webhook', async () => {
-    const res = await POST(req({ session: '2027-01-13-evening', p: 'SHOP1', price: 1 }))
+    const res = await POST(req({ session: '2027-01-23-evening', p: 'SHOP1', price: 1 }))
     expect(res.status).toBe(200)
     const arg = create.mock.calls[0]![0]
     expect(arg.line_items[0].price_data.unit_amount).toBe(4900)
     expect(arg.line_items[0].price_data.product_data.name).toBe(WORKSHOP.name)
-    expect(arg.metadata).toEqual({ product: 'liap-workshop', session: '2027-01-13-evening', referral: 'SHOP1' })
-    expect(arg.success_url).toContain('/living-is-a-project/workshop/registered?session=2027-01-13-evening')
+    expect(arg.metadata).toEqual({ product: 'liap-workshop', session: '2027-01-23-evening', referral: 'SHOP1' })
+    expect(arg.success_url).toContain('/living-is-a-project/workshop/registered?session=2027-01-23-evening')
     expect(JSON.stringify(arg)).not.toContain('zoom.us')
   })
 })
 
 describe('Workshop emails', () => {
-  const s = findSession('2027-01-12-noon')!
+  const s = findSession('2027-01-23-noon')!
 
   it('the confirmation carries the Zoom details, the terms and Crystal’s sign-off', () => {
     const e = confirmationEmail(s, ZOOM)
@@ -131,8 +131,8 @@ describe('Workshop emails', () => {
   it('the calendar file is a valid one-hour-thirty event in Eastern time', () => {
     const ics = sessionIcs(s, ZOOM, 'uid-1')
     expect(ics).toContain('BEGIN:VEVENT')
-    expect(ics).toContain('DTSTART:20270112T170000Z')
-    expect(ics).toContain('DTEND:20270112T183000Z')
+    expect(ics).toContain('DTSTART:20270123T170000Z')
+    expect(ics).toContain('DTEND:20270123T183000Z')
   })
 })
 

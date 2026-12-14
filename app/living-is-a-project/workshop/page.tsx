@@ -29,7 +29,7 @@ const greatVibes = localFont({
 export const metadata = {
   title: 'Be Ready to Make the Turn Workshop | Living Is a Project…Are You Ready?™',
   description:
-    'A live 90-minute Zoom workshop with Crystal Glover Stewart, PMP®. January 11–15, 2027. Choose one session: 12:00–1:30 pm or 7:00–8:30 pm Eastern.',
+    'A live 90-minute Zoom workshop with Crystal Glover Stewart, PMP®. January 22–24, 2027. Choose one session: 12:00–1:30 pm or 7:00–8:30 pm Eastern.',
 }
 
 const EYEBROW = 'text-xs font-semibold uppercase tracking-[0.3em] text-[#8A5A0C]'
@@ -62,7 +62,7 @@ export default function WorkshopPage() {
         <p className={`${greatVibes.className} mt-2 text-3xl text-[#A86F14]`}>The bend is not the end.</p>
         <p className="mt-5 max-w-2xl text-[17px] leading-relaxed">
           Ninety minutes, live with Crystal Glover Stewart, PMP®, working your plan alongside others going through their own
-          change. The same workshop runs twice a day, January 11–15, 2027. Choose the one session that fits your day.
+          change. The same workshop runs twice a day, January 22–24, 2027. Choose the one session that fits your day.
         </p>
         <p className={`${cormorant.className} mt-5 text-3xl text-[#001B3A]`}>{WORKSHOP.priceLabel} <span className="text-lg text-[#5A5F70]">per person</span></p>
 
