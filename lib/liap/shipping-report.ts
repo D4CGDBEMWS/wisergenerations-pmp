@@ -1,4 +1,5 @@
 import { getDb } from '@/lib/db/client'
+import { publicationDate } from './launch'
 
 // ---------------------------------------------------------------------------
 // The weekly shipping list. Owner ruling 2026-10-30: every Monday morning the
@@ -59,7 +60,7 @@ export function shippingEmailText(count: number, today: string, copies: number =
       ? `No pre-orders are waiting to ship this week (${today}).`
       : `${count} pre-order${count === 1 ? '' : 's'} waiting to ship (${copies} ${copies === 1 ? 'copy' : 'copies'} in all), as of ${today}. The list is attached (CSV, opens in Excel or Google Sheets).`,
     '',
-    'Books mail after publication on December 16, 2026, by USPS Media Mail.',
+    `Books mail after publication on ${publicationDate()}, by USPS Media Mail.`,
     'When you mail books, reply with the tracking numbers and they will be marked shipped.',
     '',
     'Sent automatically every Monday by wisergenerations.com.',
