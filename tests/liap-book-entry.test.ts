@@ -119,13 +119,13 @@ describe('the seam itself', () => {
   })
 })
 
-describe('Unit 1 builds Lane A and nothing else', () => {
+describe('the chooser opens all three lanes (owner ruling, 14 December 2026)', () => {
   const chooser = source('components/liap/BookChooser.tsx')
 
-  it('offers all three lanes, so no reader thinks the offer excludes them', () => {
+  it('offers the book code, Wiser Generations purchases, and the no-code route', () => {
+    expect(chooser).toContain('I have the book code')
     expect(chooser).toContain('I purchased from Wiser Generations')
-    expect(chooser).toContain('I purchased from another retailer')
-    expect(chooser).toContain('I received/purchased my copy at an event')
+    expect(chooser).toContain('I don&rsquo;t have the code')
   })
 
   it('uses the owner-approved chooser copy verbatim', () => {
@@ -133,15 +133,10 @@ describe('Unit 1 builds Lane A and nothing else', () => {
     expect(chooser).toContain('Where did you get your copy?')
   })
 
-  it('wires Lane A to the LIAP sign-in that already ships', () => {
+  it('wires each lane to a page that exists', () => {
+    expect(chooser).toContain('/liap/book/code')
     expect(chooser).toContain('/living-is-a-project/access')
-  })
-
-  it('leaves Lanes B and C visibly unopened rather than linked to nothing', () => {
-    expect(chooser).toContain('Opening soon')
-    // No link to a retailer form or a code form: neither is built.
-    expect(chooser).not.toContain('verify-preorder')
-    expect(chooser).not.toContain('/api/liap/activate')
+    expect(chooser).toContain('/living-is-a-project/verify-preorder')
   })
 
   it('always offers a way to reach a person', () => {
