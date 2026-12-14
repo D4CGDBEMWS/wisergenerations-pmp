@@ -125,7 +125,7 @@ export function VerifyPreorderForm() {
 
       <div>
         <label htmlFor="vp-retailer" className="block font-semibold text-navy">
-          Where did you preorder? <span className="font-normal text-gray-500">(required)</span>
+          Where did you buy or preorder it? <span className="font-normal text-gray-500">(required)</span>
         </label>
         <select
           id="vp-retailer"

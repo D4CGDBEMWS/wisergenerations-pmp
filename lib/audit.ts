@@ -55,6 +55,7 @@ export type AuditEventType =
   | 'liap.results_emailed'
   | 'liap.preorder_verification_submitted'
   | 'liap.preorder_verification_reviewed'
+  | 'liap.book_code_redeemed'
   | 'liap.narratives_purged'
 
 function sanitize(metadata: Record<string, unknown>): Record<string, unknown> {

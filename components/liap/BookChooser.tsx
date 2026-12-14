@@ -23,12 +23,11 @@ import Link from 'next/link'
 // lane that is instant. Putting the slowest lane first would train readers to
 // expect a wait.
 //
-// ── LANES B AND C ARE NOT BUILT ────────────────────────────────────────────
+// ── ALL THREE LANES ARE OPEN (owner ruling, 14 December 2026) ──────────────
 //
-// Unit 1 ships Lane A. The other two are rendered as what they honestly are:
-// visible, explained, and not yet open — rather than hidden, which would make
-// a reader who bought from a retailer think the offer is not for them. Neither
-// links anywhere that would dead-end.
+// The book code on page 12 leads because it is instant for any copy. Lane A
+// (bought here) signs in directly. Lane B (no code) is the retailer order
+// number, reviewed by a person.
 // ---------------------------------------------------------------------------
 
 interface Props {
@@ -63,30 +62,42 @@ export function BookChooser({ signedIn }: Props) {
       <h2 className="mt-8 text-lg font-bold text-navy">Where did you get your copy?</h2>
 
       <div className="mt-4 flex flex-col gap-3">
+        {/* Lane C, owner ruling 14 December 2026: the code on page 12 opens
+            access instantly for any copy, so it leads. */}
+        <Link
+          href="/liap/book/code"
+          className="flex items-center justify-between gap-3 rounded-xl border border-gold bg-light-gold px-5 py-4 font-semibold text-navy transition-colors hover:bg-yellow-50"
+        >
+          <span>
+            I have the book code
+            <span className="mt-1 block text-sm font-normal text-gray-600">
+              Printed on page 12. Instant access.
+            </span>
+          </span>
+          <span aria-hidden="true" className="font-bold text-gold">&rarr;</span>
+        </Link>
+
         <Link
           href="/living-is-a-project/access"
-          className="flex items-center justify-between gap-3 rounded-xl border border-gold bg-light-gold px-5 py-4 font-semibold text-navy transition-colors hover:bg-yellow-50"
+          className="flex items-center justify-between gap-3 rounded-xl border border-gray-300 px-5 py-4 font-semibold text-navy transition-colors hover:bg-gray-50"
         >
           I purchased from Wiser Generations
           <span aria-hidden="true" className="font-bold text-gold">&rarr;</span>
         </Link>
 
-        {/* Lanes B and C: visible and honest about not being open yet. */}
-        <div className="rounded-xl border border-gray-200 px-5 py-4">
-          <p className="font-semibold text-gray-500">I purchased from another retailer</p>
-          <p className="mt-1 text-sm leading-relaxed text-gray-500">
-            Opening soon. A person reviews each one, so it is not instant.
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-gray-200 px-5 py-4">
-          <p className="font-semibold text-gray-500">
-            I received/purchased my copy at an event
-          </p>
-          <p className="mt-1 text-sm leading-relaxed text-gray-500">
-            Opening soon. You&rsquo;ll enter the code on the card that came with your book.
-          </p>
-        </div>
+        {/* Lane B: retailer order number, reviewed by a person. */}
+        <Link
+          href="/living-is-a-project/verify-preorder"
+          className="flex items-center justify-between gap-3 rounded-xl border border-gray-300 px-5 py-4 font-semibold text-navy transition-colors hover:bg-gray-50"
+        >
+          <span>
+            I don&rsquo;t have the code
+            <span className="mt-1 block text-sm font-normal text-gray-600">
+              Use your order number. A person checks it, so it is not instant.
+            </span>
+          </span>
+          <span aria-hidden="true" className="font-bold text-gold">&rarr;</span>
+        </Link>
       </div>
 
       <p className="mt-8 text-sm leading-relaxed text-gray-500">
