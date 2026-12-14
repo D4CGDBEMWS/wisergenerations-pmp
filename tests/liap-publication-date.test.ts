@@ -142,10 +142,10 @@ describe('the date cannot silently diverge', () => {
 })
 
 describe('the exact day is the owner’s, and is set', () => {
-  it('is December 16, 2026 — the owner ruling of 9 November 2026', () => {
-    expect(PUBLICATION_DAY).toBe('December 16, 2026')
+  it('is December 28, 2026 — the owner ruling of 14 December 2026', () => {
+    expect(PUBLICATION_DAY).toBe('December 28, 2026')
     expect(publicationDayPending()).toBe(false)
-    expect(publicationDate()).toBe('December 16, 2026')
+    expect(publicationDate()).toBe('December 28, 2026')
     expect(publicationDate()).toContain(PUBLICATION_MONTH.split(' ')[0]!)
   })
 

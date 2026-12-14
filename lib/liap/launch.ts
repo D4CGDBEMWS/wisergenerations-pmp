@@ -46,11 +46,12 @@ export const PUBLICATION_MONTH = 'December 2026'
  * The exact day. Owner ruling, 29 October 2026: Monday, November 30, 2026.
  * Owner ruling, 9 November 2026: moved to Wednesday, December 16, 2026, for
  * both publication and the LinkedIn launch.
+ * Owner ruling, 14 December 2026: moved to Monday, December 28, 2026.
  *
  * Set here once, so every page, the checkout description and the receipt
  * update together. That is the whole point of the file.
  */
-export const PUBLICATION_DAY: string | null = 'December 16, 2026'
+export const PUBLICATION_DAY: string | null = 'December 28, 2026'
 
 /**
  * What a customer is shown as the publication date.
