@@ -67,3 +67,26 @@ export function publicationDate(): string {
 export function publicationDayPending(): boolean {
   return PUBLICATION_DAY === null
 }
+
+/**
+ * Preorder cutoff and shipping. Owner ruling, 29 December 2026: preorders
+ * close January 1, 2027 and books ship January 5, 2027.
+ *
+ * Publication (above) stays December 28, 2026 — the book is out; this is the
+ * last day to preorder and the day the first copies are mailed.
+ */
+export const PREORDER_CLOSES = 'January 1, 2027'
+export const SHIPS_ON = 'January 5, 2027'
+
+/** Last moment preorders are accepted: end of Jan 1, 2027, Eastern time. */
+const PREORDER_CLOSES_AT = new Date('2027-01-02T05:00:00Z')
+
+/** True once the preorder window has shut. */
+export function preordersClosed(now: Date = new Date()): boolean {
+  return now.getTime() >= PREORDER_CLOSES_AT.getTime()
+}
+
+/** One line for banners and checkout. */
+export function preorderNotice(): string {
+  return `Preorders close ${PREORDER_CLOSES} \u00b7 books ship ${SHIPS_ON}`
+}

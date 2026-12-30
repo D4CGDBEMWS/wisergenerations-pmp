@@ -6,7 +6,7 @@ import { assessmentCheckoutLine } from '@/lib/liap/assessment-availability'
 import { LIAP_BOOK } from '@/lib/liap/product'
 import { isFreeShippingCode, normalizeCode } from '@/lib/liap/promo'
 import { isWellFormedCode } from '@/lib/liap/partners'
-import { publicationDate } from '@/lib/liap/launch'
+import { publicationDate, SHIPS_ON, preordersClosed, PREORDER_CLOSES } from '@/lib/liap/launch'
 
 // ---------------------------------------------------------------------------
 // Book preorder checkout. §4.
@@ -38,6 +38,13 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
   const rateBlock = await rateLimit(req, 'liap-preorder', RATE_LIMIT)
   if (rateBlock) return rateBlock
+
+  if (preordersClosed()) {
+    return NextResponse.json(
+      { error: `Preorders closed ${PREORDER_CLOSES}.` },
+      { status: 410 }
+    )
+  }
 
   const secret = process.env.STRIPE_SECRET_KEY
   if (!secret) {
@@ -97,7 +104,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             product_data: {
               name: `${LIAP_BOOK.name} — Preorder`,
               description:
-                `Preorder the paperback, publishing ${publicationDate()}, and ${assessmentCheckoutLine()}.`,
+                `Preorder the paperback (published ${publicationDate()}; ships ${SHIPS_ON}), and ${assessmentCheckoutLine()}.`,
             },
           },
         },

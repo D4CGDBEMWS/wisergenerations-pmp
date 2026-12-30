@@ -42,7 +42,7 @@ export const LIAP_BOOK = {
     label: `$${(SHIPPING_CENTS / 100).toFixed(2)}`,
     /** Stripe allowed_countries. */
     countries: ['US'] as const,
-    displayName: 'USPS Media Mail (US only) — mails after publication',
+    displayName: 'USPS Media Mail (US only) — mails January 5, 2027',
   },
   /** e.g. "$24.99 + $4.99 shipping" */
   priceWithShippingLabel: `$${(AMOUNT_CENTS / 100).toFixed(2)} + $${(SHIPPING_CENTS / 100).toFixed(2)} shipping`,
