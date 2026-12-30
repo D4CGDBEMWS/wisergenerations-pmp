@@ -40,18 +40,19 @@ export const PREORDER_OPENS = 'October 1, 2026'
 export const PREORDER_PERIOD = 'October 2026'
 
 /** Publication and public launch — one event, one month. */
-export const PUBLICATION_MONTH = 'December 2026'
+export const PUBLICATION_MONTH = 'January 2027'
 
 /**
  * The exact day. Owner ruling, 29 October 2026: Monday, November 30, 2026.
  * Owner ruling, 9 November 2026: moved to Wednesday, December 16, 2026, for
  * both publication and the LinkedIn launch.
  * Owner ruling, 14 December 2026: moved to Monday, December 28, 2026.
+ * Owner ruling, 29 December 2026: moved to Friday, January 1, 2027.
  *
  * Set here once, so every page, the checkout description and the receipt
  * update together. That is the whole point of the file.
  */
-export const PUBLICATION_DAY: string | null = 'December 28, 2026'
+export const PUBLICATION_DAY: string | null = 'January 1, 2027'
 
 /**
  * What a customer is shown as the publication date.
@@ -66,4 +67,27 @@ export function publicationDate(): string {
 /** True while the owner has not yet selected a day. */
 export function publicationDayPending(): boolean {
   return PUBLICATION_DAY === null
+}
+
+/**
+ * Preorder cutoff and shipping. Owner ruling, 29 December 2026: preorders
+ * close January 1, 2027 and books ship January 5, 2027.
+ *
+ * Publication (above) is January 1, 2027, the last day to preorder; the
+ * first copies are mailed January 5, 2027.
+ */
+export const PREORDER_CLOSES = 'January 1, 2027'
+export const SHIPS_ON = 'January 5, 2027'
+
+/** Last moment preorders are accepted: end of Jan 1, 2027, Eastern time. */
+const PREORDER_CLOSES_AT = new Date('2027-01-02T05:00:00Z')
+
+/** True once the preorder window has shut. */
+export function preordersClosed(now: Date = new Date()): boolean {
+  return now.getTime() >= PREORDER_CLOSES_AT.getTime()
+}
+
+/** One line for banners and checkout. */
+export function preorderNotice(): string {
+  return `Preorders close ${PREORDER_CLOSES} \u00b7 books ship ${SHIPS_ON}`
 }

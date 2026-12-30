@@ -6,7 +6,7 @@ import { LIAP_BOOK } from '@/lib/liap/product'
 import { BUNDLE_METADATA_KEY, bundleCopies, bundleStatus, findBundle } from '@/lib/liap/bundles'
 import { isFreeShippingCode, normalizeCode } from '@/lib/liap/promo'
 import { isWellFormedCode } from '@/lib/liap/partners'
-import { publicationDate } from '@/lib/liap/launch'
+import { publicationDate, SHIPS_ON, preordersClosed, PREORDER_CLOSES } from '@/lib/liap/launch'
 
 // ---------------------------------------------------------------------------
 // Bundle checkout. Owner ruling 2026-10-30. Same shape as the single-book
@@ -29,6 +29,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   if (originBlock) return originBlock
   const rateBlock = await rateLimit(req, 'liap-bundle', RATE_LIMIT)
   if (rateBlock) return rateBlock
+
+  if (preordersClosed()) {
+    return NextResponse.json({ error: `Preorders closed ${PREORDER_CLOSES}.` }, { status: 410 })
+  }
 
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null
   const bundle = findBundle(body?.bundle)
@@ -74,7 +78,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             unit_amount: bundle.price,
             product_data: {
               name: bundle.name,
-              description: `${copies} paperback copies of ${LIAP_BOOK.name}, publishing ${publicationDate()}.`,
+              description: `${copies} paperback copies of ${LIAP_BOOK.name}, publishing ${publicationDate()}; ships ${SHIPS_ON}.`,
             },
           },
         },

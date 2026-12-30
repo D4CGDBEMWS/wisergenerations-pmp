@@ -46,9 +46,9 @@ function liapSurfaces(): string[] {
 }
 
 describe('December is publication, October is preorder', () => {
-  it('publishes in December 2026', () => {
-    expect(PUBLICATION_MONTH).toBe('December 2026')
-    expect(publicationDate()).toMatch(/^December .*2026$/)
+  it('publishes in January 2027', () => {
+    expect(PUBLICATION_MONTH).toBe('January 2027')
+    expect(publicationDate()).toMatch(/^January .*2027$/)
   })
 
   it('keeps October as the preorder period and nothing else', () => {
@@ -86,7 +86,7 @@ describe('the three milestones stay three', () => {
     // document and the release in another, so neither reading looked wrong.
     expect(CAMPAIGN_AWARENESS).toBe('September 2026')
     expect(PREORDER_OPENS).toBe('October 1, 2026')
-    expect(PUBLICATION_MONTH).toBe('December 2026')
+    expect(PUBLICATION_MONTH).toBe('January 2027')
 
     const milestones = [CAMPAIGN_AWARENESS, PREORDER_OPENS, PREORDER_PERIOD, PUBLICATION_MONTH]
     expect(new Set(milestones).size).toBe(milestones.length)
@@ -142,10 +142,10 @@ describe('the date cannot silently diverge', () => {
 })
 
 describe('the exact day is the owner’s, and is set', () => {
-  it('is December 28, 2026 — the owner ruling of 14 December 2026', () => {
-    expect(PUBLICATION_DAY).toBe('December 28, 2026')
+  it('is January 1, 2027 — the owner ruling of 29 December 2026', () => {
+    expect(PUBLICATION_DAY).toBe('January 1, 2027')
     expect(publicationDayPending()).toBe(false)
-    expect(publicationDate()).toBe('December 28, 2026')
+    expect(publicationDate()).toBe('January 1, 2027')
     expect(publicationDate()).toContain(PUBLICATION_MONTH.split(' ')[0]!)
   })
 

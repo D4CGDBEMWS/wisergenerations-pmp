@@ -5,7 +5,7 @@ import { LiapCta } from '@/components/liap/LiapCta'
 import { BuyerAware } from '@/components/liap/BuyerAware'
 import { AuthorSignup } from '@/components/liap/AuthorSignup'
 import { LIAP_BOOK, LIAP_RETREAT } from '@/lib/liap/product'
-import { publicationDate } from '@/lib/liap/launch'
+import { publicationDate, PREORDER_CLOSES, SHIPS_ON } from '@/lib/liap/launch'
 import { assessmentOpen, assessmentTimingShort } from '@/lib/liap/assessment-availability'
 import { PREBUY_BONUS } from '@/lib/liap/bonus'
 import { RetreatCta } from '@/components/liap/RetreatCta'
@@ -109,7 +109,7 @@ export default function AuthorPage() {
       {/* Announcement */}
       <div className="border-b border-[#EADFC8] bg-[#FBF6EC]">
         <p className="mx-auto max-w-6xl px-5 py-2.5 text-center text-sm text-navy">
-          New book publishes <strong>{publicationDate()}</strong> · Pre-buy now and get the Life
+          Preorders close <strong>{PREORDER_CLOSES}</strong> · Books ship <strong>{SHIPS_ON}</strong> · Pre-buy now and get the Life
           Project-Ready™ Assessment free ·{' '}
           <a href="#book" className={`font-semibold underline ${GOLD_TEXT}`}>
             Pre-buy →
@@ -161,7 +161,7 @@ export default function AuthorPage() {
             </div>
             <p className={`mt-4 text-[15px] font-semibold ${GOLD_TEXT}`}>Bonus: {PREBUY_BONUS.offer}</p>
             <p className={`mt-2 text-sm ${BODY}`}>
-              Paperback · Goshen Publishing · Ships from {publicationDate()}
+              Paperback · Goshen Publishing · Preorders close {PREORDER_CLOSES} · Ships {SHIPS_ON}
             </p>
           </div>
           <div className="relative mx-auto w-full max-w-[300px]">
@@ -416,7 +416,7 @@ export default function AuthorPage() {
                 <Image src="/liap/author/living-is-a-project-cover.png" alt="Living Is a Project…Are You Ready? book cover" width={150} height={225} className="h-auto w-[150px] drop-shadow-[0_14px_22px_rgba(0,0,0,0.35)]" />
               </div>
               <div className="flex flex-1 flex-col gap-2 p-5">
-                <p className={`text-xs font-bold uppercase tracking-[0.08em] ${GOLD_TEXT}`}>Pre-buy now · {publicationDate()}</p>
+                <p className={`text-xs font-bold uppercase tracking-[0.08em] ${GOLD_TEXT}`}>Preorders close {PREORDER_CLOSES} · Ships {SHIPS_ON}</p>
                 <h3 className="text-lg font-semibold leading-snug">Living Is a Project…Are You Ready?™</h3>
                 <a href="#book" className="mt-auto inline-flex min-h-[48px] items-center justify-center rounded-full bg-gold text-xs font-semibold uppercase tracking-[0.16em] text-navy">Pre-buy — {LIAP_BOOK.priceLabel}</a>
               </div>
@@ -530,7 +530,7 @@ export default function AuthorPage() {
             {[
               ['When do I get the assessment?', assessmentTimingShort()],
               ['Do I get anything right away?', `Yes. As soon as your order is confirmed, you can download the ${PREBUY_BONUS.name} — an adaptive cycle for navigating change.`],
-              ['When does the book ship?', `The book publishes ${publicationDate()}. Pre-buy orders mail from that date by USPS Media Mail to the address you give at checkout. Shipping is a flat ${LIAP_BOOK.shipping.label}, US addresses only.`],
+              ['When does the book ship?', `The book publishes ${publicationDate()}. Preorders close ${PREORDER_CLOSES} and all preorders ship ${SHIPS_ON} by USPS Media Mail to the address you give at checkout. Shipping is a flat ${LIAP_BOOK.shipping.label}, US addresses only.`],
               ['How long does the assessment take?', 'Most people finish in fifteen to twenty minutes. It saves as you go, so you can stop and come back.'],
               ['Can I invite Crystal to speak?', 'Yes — churches, teams, veteran groups and conferences. Reach out through the contact page.'],
             ].map(([q, a]) => (

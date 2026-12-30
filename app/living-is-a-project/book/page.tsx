@@ -4,7 +4,7 @@ import { BuyerAware } from '@/components/liap/BuyerAware'
 import { LiapPageView } from '@/components/liap/LiapPageView'
 import { LiapCta } from '@/components/liap/LiapCta'
 import { LIAP_BOOK } from '@/lib/liap/product'
-import { publicationDate } from '@/lib/liap/launch'
+import { publicationDate, PREORDER_CLOSES, SHIPS_ON } from '@/lib/liap/launch'
 import { assessmentOpen, assessmentTimingShort } from '@/lib/liap/assessment-availability'
 import { PREBUY_BONUS } from '@/lib/liap/bonus'
 
@@ -26,7 +26,7 @@ export const metadata = {
 const FAQ = [
   {
     q: 'When does the book ship?',
-    a: `Publication is ${publicationDate()}. Preorder customers are charged now and receive their copy on release.`,
+    a: `Publication is ${publicationDate()}. Preorders close ${PREORDER_CLOSES}, and every preorder ships ${SHIPS_ON}.`,
   },
   {
     q: 'When do I get the assessment?',
@@ -115,9 +115,17 @@ export default function LiapBookPage() {
                 <dt className="text-gray-400">Format</dt>
                 <dd className="font-semibold text-white">{LIAP_BOOK.format}</dd>
               </div>
-              <div className="flex justify-between gap-4">
+              <div className="flex justify-between gap-4 border-b border-white/10 pb-2">
                 <dt className="text-gray-400">Publishes</dt>
                 <dd className="font-semibold text-white">{publicationDate()}</dd>
+              </div>
+              <div className="flex justify-between gap-4 border-b border-white/10 pb-2">
+                <dt className="text-gray-400">Preorders close</dt>
+                <dd className="font-semibold text-white">{PREORDER_CLOSES}</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-gray-400">Ships</dt>
+                <dd className="font-semibold text-white">{SHIPS_ON}</dd>
               </div>
             </dl>
           </div>
@@ -134,7 +142,7 @@ export default function LiapBookPage() {
             {assessmentOpen()
               ? 'Your assessment unlocks the moment your preorder is confirmed.'
               : 'Your assessment is included and opens soon — we’ll email you when it’s ready.'}{' '}
-            The book publishes {publicationDate()}.
+            The book publishes {publicationDate()}. Preorders close {PREORDER_CLOSES} and books ship {SHIPS_ON}.
           </p>
           <p className="mx-auto mt-3 max-w-xl font-semibold text-navy">Bonus: {PREBUY_BONUS.offer}</p>
           <div className="mt-7 flex flex-col items-center">
