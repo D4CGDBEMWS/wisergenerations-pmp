@@ -104,7 +104,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             product_data: {
               name: `${LIAP_BOOK.name} — Preorder`,
               description:
-                `Preorder the paperback (published ${publicationDate()}; ships ${SHIPS_ON}), and ${assessmentCheckoutLine()}.`,
+                `Preorder the paperback (publishing ${publicationDate()}; ships ${SHIPS_ON}), and ${assessmentCheckoutLine()}.`,
             },
           },
         },

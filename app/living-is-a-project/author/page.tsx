@@ -530,7 +530,7 @@ export default function AuthorPage() {
             {[
               ['When do I get the assessment?', assessmentTimingShort()],
               ['Do I get anything right away?', `Yes. As soon as your order is confirmed, you can download the ${PREBUY_BONUS.name} — an adaptive cycle for navigating change.`],
-              ['When does the book ship?', `The book published ${publicationDate()}. Preorders close ${PREORDER_CLOSES} and all preorders ship ${SHIPS_ON} by USPS Media Mail to the address you give at checkout. Shipping is a flat ${LIAP_BOOK.shipping.label}, US addresses only.`],
+              ['When does the book ship?', `The book publishes ${publicationDate()}. Preorders close ${PREORDER_CLOSES} and all preorders ship ${SHIPS_ON} by USPS Media Mail to the address you give at checkout. Shipping is a flat ${LIAP_BOOK.shipping.label}, US addresses only.`],
               ['How long does the assessment take?', 'Most people finish in fifteen to twenty minutes. It saves as you go, so you can stop and come back.'],
               ['Can I invite Crystal to speak?', 'Yes — churches, teams, veteran groups and conferences. Reach out through the contact page.'],
             ].map(([q, a]) => (

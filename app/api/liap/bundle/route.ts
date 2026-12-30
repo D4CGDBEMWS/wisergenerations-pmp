@@ -78,7 +78,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             unit_amount: bundle.price,
             product_data: {
               name: bundle.name,
-              description: `${copies} paperback copies of ${LIAP_BOOK.name}, published ${publicationDate()}; ships ${SHIPS_ON}.`,
+              description: `${copies} paperback copies of ${LIAP_BOOK.name}, publishing ${publicationDate()}; ships ${SHIPS_ON}.`,
             },
           },
         },
